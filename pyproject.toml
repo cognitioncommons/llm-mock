@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-mock"
+version = "0.1.0"
+description = "Mock LLM API server for testing and development"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "Cognition Commons", email = "tools@cognitioncommons.org" }
+]
+keywords = ["llm", "mock", "testing", "openai", "anthropic", "api"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.20.0",
+    "click>=8.0.0",
+    "pyyaml>=6.0",
+    "httpx>=0.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[project.scripts]
+llm-mock = "llm_mock.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/cognitioncommons/llm-mock"
+Documentation = "https://github.com/cognitioncommons/llm-mock#readme"
+Repository = "https://github.com/cognitioncommons/llm-mock"
+Issues = "https://github.com/cognitioncommons/llm-mock/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_mock"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/examples",
+]

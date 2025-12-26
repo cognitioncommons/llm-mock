@@ -1,0 +1,102 @@
+# Example fixtures for llm-mock
+# These fixtures demonstrate different matching and response patterns
+
+fixtures:
+  # Simple greeting response
+  - id: greeting
+    match:
+      content_contains: "hello"
+    response:
+      content: "Hello! I'm a mock LLM. How can I help you today?"
+
+  # Coding-related response
+  - id: coding
+    match:
+      content_contains: "code"
+    response:
+      content: |
+        Here's an example Python function:
+
+        ```python
+        def greet(name: str) -> str:
+            """Return a greeting message."""
+            return f"Hello, {name}!"
+        ```
+
+        You can call it like: `greet("World")`
+
+  # JSON response for structured output testing
+  - id: json_output
+    match:
+      content_contains: "json"
+    response:
+      content: |
+        {"status": "success", "data": {"id": 123, "name": "example", "active": true}}
+
+  # Delayed response for timeout testing
+  - id: slow_response
+    match:
+      content_contains: "slow"
+    response:
+      content: "This response was delayed by 2 seconds."
+    delay_ms: 2000
+
+  # Streaming response
+  - id: story
+    match:
+      content_contains: "story"
+    response:
+      content: |
+        Once upon a time, in a digital realm, there lived a developer who needed to test their AI application.
+
+        They discovered llm-mock, a magical tool that could simulate any LLM response without costing a single token.
+
+        With llm-mock, they could:
+        - Test error handling gracefully
+        - Verify streaming responses
+        - Run CI/CD pipelines without API keys
+        - Debug prompts deterministically
+
+        And they shipped their code with confidence.
+
+        The End.
+    stream: true
+
+  # Echo response with variable substitution
+  - id: echo
+    match:
+      content_contains: "echo"
+    response:
+      content: "You said: {{user_message}}"
+
+  # Model-specific response
+  - id: gpt4_only
+    match:
+      model: "gpt-4o"
+      content_contains: "premium"
+    response:
+      content: "This is a premium GPT-4o response with advanced reasoning."
+
+  # Error injection - rate limit
+  - id: rate_limit
+    match:
+      content_contains: "trigger_rate_limit"
+    error:
+      type: rate_limit_error
+      message: "Rate limit exceeded. Please retry after 60 seconds."
+      status_code: 429
+
+  # Error injection - auth error
+  - id: auth_error
+    match:
+      content_contains: "trigger_auth_error"
+    error:
+      type: authentication_error
+      message: "Invalid API key provided."
+      status_code: 401
+
+  # Default catch-all (lowest priority due to empty match)
+  - id: default
+    match: {}
+    response:
+      content: "This is the default mock response. Configure fixtures for specific behaviors."
